@@ -1,0 +1,11 @@
+Options -Indexes
+
+# Block direct access to config/helper PHP files
+<FilesMatch "\.(php|sql|log|env)$">
+    Require all denied
+</FilesMatch>
+
+# Allow uploads directory images through
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Require all granted
+</FilesMatch>

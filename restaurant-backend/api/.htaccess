@@ -1,0 +1,38 @@
+Options -Indexes -MultiViews
+DirectorySlash Off
+
+# ── Route all /api/* requests to /api/index.php ──────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /restaurant-backend/api/
+
+    # Skip real files and directories
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# ── Security headers ─────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options    "nosniff"
+    Header always set X-Frame-Options           "DENY"
+    Header always set Referrer-Policy           "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection          "1; mode=block"
+</IfModule>
+
+# ── Block direct access to PHP files other than index.php ───
+<FilesMatch "\.php$">
+    <RequireAll>
+        Require all denied
+    </RequireAll>
+</FilesMatch>
+
+<Files "index.php">
+    Require all granted
+</Files>
+
+# ── Deny access to uploads' PHP files ───────────────────────
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phar)$">
+    Deny from all
+</FilesMatch>
